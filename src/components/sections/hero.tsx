@@ -21,8 +21,8 @@ export default function Hero() {
             <div className="mb-7 h-px w-12 bg-neutral-950" />
 
             <p className="text-lg leading-8 tracking-tight text-neutral-700 sm:text-xl sm:leading-9">
-              Exploring technology, building software, and developing ideas
-              through continuous learning and experimentation.
+              A software engineering student driven by curiosity, exploring intelligent
+              systems, building thoughtful software, and discovering what technology can make possible.
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
