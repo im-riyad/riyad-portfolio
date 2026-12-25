@@ -12,6 +12,13 @@ export const navigation = [
     label: "Work",
     href: "/#work",
   },
+  { label: "Education", 
+    href: "/#education" 
+  },
+  {
+    label: "Certificates",
+    href: "/#certificates",
+  },
   {
     label: "Interests",
     href: "/#interests",

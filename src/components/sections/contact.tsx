@@ -11,7 +11,7 @@ export default function Contact() {
       <Container>
         <div className="grid gap-12 md:grid-cols-[1fr_1.5fr] md:gap-20">
           <SectionHeading
-            eyebrow="04 / Contact"
+            eyebrow="06 / Contact"
             title="Let's connect."
           />
 

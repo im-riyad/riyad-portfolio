@@ -37,7 +37,7 @@ export default function Interests() {
     >
       <Container>
         <SectionHeading
-          eyebrow="03 / Areas of Interest"
+          eyebrow="05 / Areas of Interest"
           title="Curiosity beyond code."
           description="Some of the fields and ideas that continue to influence what I learn, explore, and build."
         />

@@ -4,6 +4,8 @@ import Footer from "@/components/layout/footer";
 import Hero from "@/components/sections/hero";
 import Introduction from "@/components/sections/introduction";
 import SelectedWork from "@/components/sections/selected-work";
+import Education from "@/components/sections/education";
+import Certificates from "@/components/sections/certificates";
 import Interests from "@/components/sections/interests";
 import Contact from "@/components/sections/contact";
 
@@ -16,6 +18,8 @@ export default function Home() {
         <Hero />
         <Introduction />
         <SelectedWork />
+        <Education />
+        <Certificates />
         <Interests />
         <Contact />
       </main>

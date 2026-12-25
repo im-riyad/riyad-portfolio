@@ -1,4 +1,3 @@
-
 export type Project = {
   number: string;
   title: string;
@@ -11,11 +10,20 @@ export type Project = {
 export const projects: Project[] = [
   {
     number: "01",
-    title: "Student Study Planner",
+    title: "AlgoRhythm",
     category: "Web Development",
     description:
-      "A browser-based study planner designed to organize academic tasks, track progress, and manage study schedules.",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    href: "https://github.com/im-riyad",
+      "Student Study Planner. A browser-based academic productivity tool for organizing study tasks, tracking progress, and managing deadlines. Built with a focus on simplicity and usability.",
+    technologies: ["HTML", "CSS", "JavaScript", "Local Storage"],
+    href: "https://github.com/im-riyad/algorhythm",
+  },
+  {
+    number: "02",
+    title: "QuickBite",
+    category: "Java Development",
+    description:
+      "A console-based restaurant management application developed in Java, exploring object-oriented programming and fundamental application logic.",
+    technologies: ["Java", "OOP", "Console Application"],
+    href: "https://github.com/im-riyad/QuickBite",
   },
 ];
