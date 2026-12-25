@@ -7,56 +7,73 @@ export default function SelectedWork() {
   return (
     <section id="work" className="border-t border-neutral-200 py-28 sm:py-36">
       <Container>
-        <SectionHeading
-          eyebrow="02 / Selected Work"
-          title="Things I've been building."
-          description="A selection of projects exploring software development, problem-solving, and practical applications of technology."
-        />
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <SectionHeading
+            eyebrow="02 / Selected Work"
+            title="Things I've been building."
+            description="A selection of projects exploring software development, problem-solving, and practical applications of technology."
+          />
 
-        <div className="mt-16 divide-y divide-neutral-200 border-y border-neutral-200">
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
+            {String(projects.length).padStart(2, "0")} Projects
+          </span>
+        </div>
+
+        <div className="mt-16 grid gap-5 lg:grid-cols-2">
           {projects.map((project) => (
             <article
               key={project.number}
-              className="group grid gap-6 py-10 transition-colors duration-300 hover:bg-neutral-50 md:grid-cols-[80px_1fr_auto] md:items-start md:gap-10 md:px-5"
+              className="group flex min-h-[390px] flex-col border border-neutral-200 bg-white p-7 transition-all duration-300 hover:border-neutral-400 hover:bg-neutral-50 sm:p-9"
             >
-              <span className="font-mono text-xs text-neutral-400 transition-colors duration-300 group-hover:text-neutral-950">
-                {project.number}
-              </span>
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs text-neutral-400">
+                  {project.number} / PROJECT
+                </span>
 
-              <div>
-                <p className="mb-3 font-mono text-xs uppercase tracking-wider text-neutral-500">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400">
                   {project.category}
-                </p>
+                </span>
+              </div>
 
-                <h3 className="text-2xl font-medium tracking-tight text-neutral-950 transition-transform duration-300 group-hover:translate-x-1 sm:text-3xl">
+              <div className="mt-16">
+                <h3 className="text-3xl font-medium tracking-[-0.05em] text-neutral-950 transition-transform duration-300 group-hover:translate-x-1 sm:text-4xl">
                   {project.title}
+                  <span className="text-neutral-300">.</span>
                 </h3>
 
-                <p className="mt-4 max-w-2xl text-sm leading-7 text-neutral-500">
+                <p className="mt-5 max-w-lg text-sm leading-7 text-neutral-500">
                   {project.description}
                 </p>
+              </div>
 
-                <div className="mt-6 flex flex-wrap gap-2">
+              <div className="mt-auto pt-12">
+                <div className="flex flex-wrap gap-2">
                   {project.technologies.map((technology) => (
                     <span
                       key={technology}
-                      className="border border-neutral-200 px-3 py-1.5 font-mono text-[11px] text-neutral-500 transition-colors duration-300 group-hover:border-neutral-300"
+                      className="border border-neutral-200 px-3 py-1.5 font-mono text-[10px] text-neutral-500 transition-colors duration-300 group-hover:border-neutral-300"
                     >
                       {technology}
                     </span>
                   ))}
                 </div>
-              </div>
 
-              <a
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View ${project.title} on GitHub`}
-                className="inline-flex w-fit items-center gap-2 text-sm text-neutral-500 transition-all duration-300 hover:gap-3 hover:text-neutral-950 md:pt-1"
-              >
-                View project <span aria-hidden="true">↗</span>
-              </a>
+                <div className="mt-8 flex items-center justify-between border-t border-neutral-200 pt-5">
+                  <span className="text-xs text-neutral-400">
+                    Explore repository
+                  </span>
+
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${project.title} on GitHub`}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-neutral-950 transition-all duration-300 hover:gap-4"
+                  >
+                    View project <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
             </article>
           ))}
         </div>

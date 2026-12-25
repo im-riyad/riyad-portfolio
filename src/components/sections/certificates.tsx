@@ -42,43 +42,87 @@ export default function Certificates() {
       className="border-t border-neutral-200 py-28 sm:py-36"
     >
       <Container>
-        <div className="grid gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
-          <SectionHeading
-            eyebrow="05 / Certificates"
-            title="Learning, documented."
-            description="A collection of completed courses and credentials reflecting my continued exploration of technology and personal development."
-          />
+        <div className="grid gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+          <div>
+            <SectionHeading
+              eyebrow="05 / Certificates"
+              title="Learning, documented."
+              description="A collection of completed courses and credentials reflecting my continued exploration of technology and personal development."
+            />
+
+            <div className="mt-14 border-t border-neutral-200 pt-6">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
+                Credential overview
+              </p>
+
+              <div className="mt-7 flex items-end gap-3">
+                <span className="text-6xl font-medium tracking-[-0.07em] text-neutral-950">
+                  {String(certificates.length).padStart(2, "0")}
+                </span>
+                <span className="pb-2 text-sm text-neutral-500">
+                  Completed credentials
+                </span>
+              </div>
+
+              <div className="mt-8 space-y-4">
+                <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
+                  <span className="text-sm text-neutral-600">GoEdu</span>
+                  <span className="font-mono text-xs text-neutral-400">
+                    {String(
+                      certificates.filter((certificate) => certificate.issuer === "GoEdu").length
+                    ).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
+                  <span className="text-sm text-neutral-600">Simplilearn</span>
+                  <span className="font-mono text-xs text-neutral-400">
+                    {String(
+                      certificates.filter((certificate) => certificate.issuer === "Simplilearn").length
+                    ).padStart(2, "0")}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
 
           <div className="border-t border-neutral-200">
             {certificates.map((certificate) => (
               <article
                 key={certificate.number}
-                className="grid gap-4 border-b border-neutral-200 py-7 sm:grid-cols-[1fr_auto] sm:items-center"
+                className="group border-b border-neutral-200 py-7 transition-colors duration-300 hover:bg-neutral-50 sm:py-8"
               >
-                <div className="flex gap-5">
-                  <span className="pt-1 font-mono text-xs text-neutral-400">
+                <div className="flex items-start gap-5 px-4 sm:px-5">
+                  <span className="pt-1 font-mono text-xs text-neutral-400 transition-colors group-hover:text-neutral-950">
                     {certificate.number}
                   </span>
 
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
-                      {certificate.issuer}
-                    </p>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
+                        {certificate.issuer}
+                      </span>
+                      <span className="size-1 rounded-full bg-neutral-300" />
+                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">
+                        Certificate
+                      </span>
+                    </div>
 
-                    <h3 className="mt-2 max-w-lg text-base font-medium leading-7 tracking-tight text-neutral-950">
+                    <h3 className="mt-3 max-w-lg text-base font-medium leading-7 tracking-tight text-neutral-950 sm:text-lg">
                       {certificate.title}
                     </h3>
+
+                    <a
+                      href={certificate.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-neutral-500 transition-all duration-300 hover:gap-4 hover:text-neutral-950"
+                    >
+                      View credential
+                      <span aria-hidden="true">↗</span>
+                    </a>
                   </div>
                 </div>
-
-                <a
-                  href={certificate.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pl-10 text-xs text-neutral-500 transition-colors hover:text-neutral-950 sm:pl-0"
-                >
-                  View credential <span aria-hidden="true">↗</span>
-                </a>
               </article>
             ))}
           </div>
