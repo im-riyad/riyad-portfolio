@@ -1,15 +1,51 @@
+
 "use client";
 
 import { useState } from "react";
+import type { MouseEvent } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import Container from "@/components/ui/container";
 import { navigation } from "@/data/navigation";
 
-
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+
+  const handleLogoClick = () => {
+    setIsOpen(false);
+    window.location.assign("/");
+  };
+
+  const handleNavigationClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    event.preventDefault();
+    setIsOpen(false);
+
+    if (href === "/") {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+      return;
+    }
+
+    const target = document.getElementById(href.replace("#", ""));
+
+    if (target) {
+      const top =
+        target.getBoundingClientRect().top +
+        window.scrollY -
+        80;
+
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: "smooth",
+      });
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white/95 backdrop-blur-md">
@@ -21,14 +57,17 @@ export default function Navbar() {
           <Link
             href="/"
             aria-label="Walid Hassan Riyad — Home"
-            className="flex items-center">
+            onClick={handleLogoClick}
+            className="flex items-center"
+          >
             <Image
               src="/logo.png"
               alt="R"
               width={36}
               height={36}
               priority
-              className="size-9 object-contain"/>
+              className="size-9 object-contain"
+            />
           </Link>
 
           {/* Desktop navigation */}
@@ -37,6 +76,9 @@ export default function Navbar() {
               <a
                 key={item.label}
                 href={item.href}
+                onClick={(event) =>
+                  handleNavigationClick(event, item.href)
+                }
                 className="text-[13px] text-neutral-500 transition-colors duration-200 hover:text-neutral-950"
               >
                 {item.label}
@@ -73,7 +115,9 @@ export default function Navbar() {
                 <a
                   key={item.label}
                   href={item.href}
-                  onClick={() => setIsOpen(false)}
+                  onClick={(event) =>
+                    handleNavigationClick(event, item.href)
+                  }
                   className="py-3 text-sm text-neutral-600 transition-colors hover:text-neutral-950"
                 >
                   {item.label}

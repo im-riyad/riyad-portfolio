@@ -2,12 +2,13 @@
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
 import { projects } from "@/data/projects";
+import Reveal from "@/components/ui/reveal";
 
 export default function SelectedWork() {
   return (
     <section id="work" className="border-t border-neutral-200 py-28 sm:py-36">
       <Container>
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+        <Reveal className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading
             eyebrow="02 / Selected Work"
             title="Things I've been building."
@@ -17,66 +18,65 @@ export default function SelectedWork() {
           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
             {String(projects.length).padStart(2, "0")} Projects
           </span>
-        </div>
+        </Reveal>
 
-        <div className="mt-16 grid gap-5 lg:grid-cols-2">
-          {projects.map((project) => (
-            <article
-              key={project.number}
-              className="group flex min-h-[390px] flex-col border border-neutral-200 bg-white p-7 transition-all duration-300 hover:border-neutral-400 hover:bg-neutral-50 sm:p-9"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-neutral-400">
-                  {project.number} / PROJECT
-                </span>
-
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400">
-                  {project.category}
-                </span>
-              </div>
-
-              <div className="mt-16">
-                <h3 className="text-3xl font-medium tracking-[-0.05em] text-neutral-950 transition-transform duration-300 group-hover:translate-x-1 sm:text-4xl">
-                  {project.title}
-                  <span className="text-neutral-300">.</span>
-                </h3>
-
-                <p className="mt-5 max-w-lg text-sm leading-7 text-neutral-500">
-                  {project.description}
-                </p>
-              </div>
-
-              <div className="mt-auto pt-12">
-                <div className="flex flex-wrap gap-2">
-                  {project.technologies.map((technology) => (
-                    <span
-                      key={technology}
-                      className="border border-neutral-200 px-3 py-1.5 font-mono text-[10px] text-neutral-500 transition-colors duration-300 group-hover:border-neutral-300"
-                    >
-                      {technology}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-8 flex items-center justify-between border-t border-neutral-200 pt-5">
-                  <span className="text-xs text-neutral-400">
-                    Explore repository
+        <Reveal className="mt-16 grid gap-5 lg:grid-cols-2" delay={0.15}>
+          {projects.map((project, index) => (
+            <Reveal key={project.number} delay={index * 0.12}>
+              <article className="group flex min-h-[390px] flex-col border border-neutral-200 bg-white p-7 transition-all duration-300 hover:border-neutral-400 hover:bg-neutral-50 sm:p-9">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs text-neutral-400">
+                    {project.number} / PROJECT
                   </span>
 
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View ${project.title} on GitHub`}
-                    className="inline-flex items-center gap-2 text-sm font-medium text-neutral-950 transition-all duration-300 hover:gap-4"
-                  >
-                    View project <span aria-hidden="true">↗</span>
-                  </a>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400">
+                    {project.category}
+                  </span>
                 </div>
-              </div>
-            </article>
+
+                <div className="mt-16">
+                  <h3 className="text-3xl font-medium tracking-[-0.05em] text-neutral-950 transition-transform duration-300 group-hover:translate-x-1 sm:text-4xl">
+                    {project.title}
+                    <span className="text-neutral-300">.</span>
+                  </h3>
+
+                  <p className="mt-5 max-w-lg text-sm leading-7 text-neutral-500">
+                    {project.description}
+                  </p>
+                </div>
+
+                <div className="mt-auto pt-12">
+                  <div className="flex flex-wrap gap-2">
+                    {project.technologies.map((technology) => (
+                      <span
+                        key={technology}
+                        className="border border-neutral-200 px-3 py-1.5 font-mono text-[10px] text-neutral-500 transition-colors duration-300 group-hover:border-neutral-300"
+                      >
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-8 flex items-center justify-between border-t border-neutral-200 pt-5">
+                    <span className="text-xs text-neutral-400">
+                      Explore repository
+                    </span>
+
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${project.title} on GitHub`}
+                      className="inline-flex items-center gap-2 text-sm font-medium text-neutral-950 transition-all duration-300 hover:gap-4"
+                    >
+                      View project <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
           ))}
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

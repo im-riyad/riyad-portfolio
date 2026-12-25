@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
+import Reveal from "@/components/ui/reveal";
 
 export default function Introduction() {
   return (
@@ -9,7 +10,7 @@ export default function Introduction() {
       className="border-t border-neutral-200 py-28 sm:py-36"
     >
       <Container>
-        <div className="grid gap-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+        <Reveal className="grid gap-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
 
           {/* Left — Identity */}
           <div>
@@ -68,7 +69,7 @@ export default function Introduction() {
             </div>
           </div>
 
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

@@ -6,29 +6,30 @@ export const navigation = [
   },
   {
     label: "About",
-    href: "/#about",
+    href: "#about",
   },
   {
     label: "Work",
-    href: "/#work",
+    href: "#work",
   },
   {
     label: "Skills",
-    href: "/#skills",
+    href: "#skills",
   },
-  { label: "Education", 
-    href: "/#education" 
+  {
+    label: "Education",
+    href: "#education",
   },
   {
     label: "Certificates",
-    href: "/#certificates",
+    href: "#certificates",
   },
   {
     label: "Interests",
-    href: "/#interests",
+    href: "#interests",
   },
   {
     label: "Contact",
-    href: "/#contact",
+    href: "#contact",
   },
 ];
