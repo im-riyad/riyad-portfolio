@@ -17,9 +17,9 @@ export default function SelectedWork() {
           {projects.map((project) => (
             <article
               key={project.number}
-              className="grid gap-6 py-9 md:grid-cols-[80px_1fr_auto] md:items-start md:gap-10"
+              className="group grid gap-6 py-10 transition-colors duration-300 hover:bg-neutral-50 md:grid-cols-[80px_1fr_auto] md:items-start md:gap-10 md:px-5"
             >
-              <span className="font-mono text-xs text-neutral-400">
+              <span className="font-mono text-xs text-neutral-400 transition-colors duration-300 group-hover:text-neutral-950">
                 {project.number}
               </span>
 
@@ -28,7 +28,7 @@ export default function SelectedWork() {
                   {project.category}
                 </p>
 
-                <h3 className="text-2xl font-medium tracking-tight text-neutral-950">
+                <h3 className="text-2xl font-medium tracking-tight text-neutral-950 transition-transform duration-300 group-hover:translate-x-1 sm:text-3xl">
                   {project.title}
                 </h3>
 
@@ -36,11 +36,11 @@ export default function SelectedWork() {
                   {project.description}
                 </p>
 
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="mt-6 flex flex-wrap gap-2">
                   {project.technologies.map((technology) => (
                     <span
                       key={technology}
-                      className="border border-neutral-200 px-3 py-1.5 font-mono text-[11px] text-neutral-500"
+                      className="border border-neutral-200 px-3 py-1.5 font-mono text-[11px] text-neutral-500 transition-colors duration-300 group-hover:border-neutral-300"
                     >
                       {technology}
                     </span>
@@ -52,8 +52,8 @@ export default function SelectedWork() {
                 href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`View ${project.title}`}
-                className="text-sm text-neutral-500 transition-colors hover:text-neutral-950 md:pt-1"
+                aria-label={`View ${project.title} on GitHub`}
+                className="inline-flex w-fit items-center gap-2 text-sm text-neutral-500 transition-all duration-300 hover:gap-3 hover:text-neutral-950 md:pt-1"
               >
                 View project <span aria-hidden="true">↗</span>
               </a>

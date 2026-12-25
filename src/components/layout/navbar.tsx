@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import Container from "@/components/ui/container";
 import { navigation } from "@/data/navigation";
 
@@ -11,7 +12,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="relative z-50 border-b border-neutral-200 bg-white">
+    <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white/95 backdrop-blur-md">
       <Container>
         <nav
           aria-label="Main navigation"
@@ -19,8 +20,15 @@ export default function Navbar() {
         >
           <Link
             href="/"
-            className="text-sm font-semibold tracking-tight text-neutral-950">
-            WHR<span className="text-neutral-400">.</span>
+            aria-label="Walid Hassan Riyad — Home"
+            className="flex items-center">
+            <Image
+              src="/logo.png"
+              alt="R"
+              width={36}
+              height={36}
+              priority
+              className="size-9 object-contain"/>
           </Link>
 
           {/* Desktop navigation */}

@@ -44,7 +44,7 @@ export default function Certificates() {
       <Container>
         <div className="grid gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
           <SectionHeading
-            eyebrow="04 / Certificates"
+            eyebrow="05 / Certificates"
             title="Learning, documented."
             description="A collection of completed courses and credentials reflecting my continued exploration of technology and personal development."
           />
