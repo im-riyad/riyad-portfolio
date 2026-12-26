@@ -1,8 +1,9 @@
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Preloader from "@/components/ui/preloader";
 import CustomCursor from "@/components/ui/custom-cursor";
+import ServiceWorkerRegister from "@/components/ui/service-worker-register";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,6 +19,10 @@ const geistMono = Geist_Mono({
 const siteUrl = "https://im-riyad.github.io/riyad-portfolio/";
 const socialImageUrl = `${siteUrl}og-image.png`;
 
+export const viewport: Viewport = {
+  themeColor: "#f5f3ee",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
@@ -30,6 +35,8 @@ export const metadata: Metadata = {
     "Portfolio of Walid Hassan Riyad, a Software Engineering student exploring software development, AI, data science, and emerging technologies.",
 
   applicationName: "Walid Hassan Riyad",
+
+  manifest: "/manifest.webmanifest",
 
   authors: [
     {
@@ -84,6 +91,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
+        <ServiceWorkerRegister />
         <Preloader />
         <CustomCursor />
         {children}

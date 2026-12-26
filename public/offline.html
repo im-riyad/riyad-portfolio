@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f3ee" />
+  <title>Offline — Walid Hassan Riyad</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 20px;
+      display: grid;
+      place-items: center;
+      background: #f5f3ee;
+      color: #24231f;
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .label {
+      margin-bottom: 56px;
+      color: #a18f76;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .number {
+      margin: 0 0 20px;
+      color: #b5a38a;
+      font-size: clamp(72px, 15vw, 112px);
+      font-weight: 400;
+      letter-spacing: -0.08em;
+      line-height: 0.9;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(30px, 6vw, 42px);
+      font-weight: 500;
+      letter-spacing: -0.055em;
+    }
+
+    p {
+      max-width: 390px;
+      margin: 0;
+      color: #77736c;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .divider {
+      height: 1px;
+      margin: 44px 0 24px;
+      background: #dedbd3;
+    }
+
+    button {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #24231f;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button span {
+      margin-left: 8px;
+      color: #a18f76;
+    }
+
+    footer {
+      margin-top: 72px;
+      color: #a6a096;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="label">Walid Hassan Riyad / Portfolio</div>
+
+    <div class="number">Offline.</div>
+
+    <h1>You're currently disconnected.</h1>
+
+    <p>
+      It looks like there's no internet connection right now.
+      Please reconnect and try again. Your portfolio will be
+      available once you're back online.
+    </p>
+
+    <div class="divider"></div>
+
+    <button onclick="location.reload()">
+      Try again <span>→</span>
+    </button>
+
+    <footer>SOFTWARE ENGINEERING · PERSONAL PORTFOLIO</footer>
+  </main>
+</body>
+</html>
