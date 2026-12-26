@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "riyad-portfolio-v1";
+const CACHE_NAME = "riyad-portfolio-v2";
 
 const APP_SCOPE = self.registration.scope;
 
@@ -28,7 +28,11 @@ self.addEventListener("activate", (event) => {
 
       await Promise.all(
         keys
-          .filter((key) => key.startsWith("riyad-portfolio-") && key !== CACHE_NAME)
+          .filter(
+            (key) =>
+              key.startsWith("riyad-portfolio-") &&
+              key !== CACHE_NAME
+          )
           .map((key) => caches.delete(key))
       );
 
@@ -45,29 +49,28 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
 
   if (url.origin !== self.location.origin) return;
-
   if (!url.href.startsWith(APP_SCOPE)) return;
 
-  if (request.mode === "navigate") {
+  const isHashedAsset = url.pathname.includes("/_next/static/");
+
+  if (isHashedAsset) {
     event.respondWith(
       (async () => {
+        const cache = await caches.open(CACHE_NAME);
+        const cached = await cache.match(request);
+
+        if (cached) return cached;
+
         try {
           const response = await fetch(request);
 
           if (response.ok) {
-            const cache = await caches.open(CACHE_NAME);
-            cache.put(request, response.clone());
+            await cache.put(request, response.clone());
           }
 
           return response;
         } catch {
-          const cache = await caches.open(CACHE_NAME);
-
-          return (
-            (await cache.match(request)) ||
-            (await cache.match(HOME_URL)) ||
-            (await cache.match(OFFLINE_URL))
-          );
+          return Response.error();
         }
       })()
     );
@@ -78,19 +81,27 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
-      const cachedResponse = await cache.match(request);
-
-      if (cachedResponse) return cachedResponse;
 
       try {
         const response = await fetch(request);
 
         if (response.ok) {
-          cache.put(request, response.clone());
+          await cache.put(request, response.clone());
         }
 
         return response;
       } catch {
+        const cached = await cache.match(request);
+
+        if (cached) return cached;
+
+        if (request.mode === "navigate") {
+          return (
+            (await cache.match(HOME_URL)) ||
+            (await cache.match(OFFLINE_URL))
+          );
+        }
+
         return Response.error();
       }
     })()
