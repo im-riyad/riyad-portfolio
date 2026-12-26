@@ -1,11 +1,14 @@
 
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import Preloader from "@/components/ui/preloader";
 import CustomCursor from "@/components/ui/custom-cursor";
 import ServiceWorkerRegister from "@/components/ui/service-worker-register";
 import BackToTop from "@/components/ui/back-to-top";
 import "./globals.css";
+
+const GA_MEASUREMENT_ID = "G-7EV0ECX6TR";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -92,6 +95,19 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_MEASUREMENT_ID}');
+          `}
+        </Script>
+
         <ServiceWorkerRegister />
         <Preloader />
         <CustomCursor />
