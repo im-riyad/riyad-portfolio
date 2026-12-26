@@ -17,7 +17,7 @@ export default function Navbar() {
 
   const handleLogoClick = () => {
     setIsOpen(false);
-    window.location.assign("/");
+    window.location.assign(process.env.NEXT_PUBLIC_BASE_PATH || "/");
   };
 
   const scrollToSection = (href: string) => {
