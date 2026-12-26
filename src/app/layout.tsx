@@ -42,14 +42,14 @@ export const metadata: Metadata = {
   authors: [
     {
       name: "Walid Hassan Riyad",
-      url: "https://walidhassanriyad.swe.bd",
+      url: siteUrl,
     },
   ],
 
   creator: "Walid Hassan Riyad",
 
   alternates: {
-    canonical: "/",
+    canonical: siteUrl,
   },
 
   robots: {
