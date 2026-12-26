@@ -1,7 +1,10 @@
+
 import Image from "next/image";
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
 import Reveal from "@/components/ui/reveal";
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export default function Introduction() {
   return (
@@ -22,7 +25,7 @@ export default function Introduction() {
             <div className="mt-12 max-w-[280px]">
               <div className="relative aspect-[4/5] overflow-hidden bg-neutral-100">
                 <Image
-                  src="/images/portrait.jpg"
+                  src={`${basePath}/images/portrait.jpg`}
                   alt="Portrait of Walid Hassan Riyad"
                   fill
                   priority
