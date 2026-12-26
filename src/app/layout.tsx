@@ -16,6 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 const siteUrl = "https://im-riyad.github.io/riyad-portfolio/";
+const socialImageUrl = `${siteUrl}og-image.png`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Personal portfolio of Walid Hassan Riyad, a Software Engineering student interested in software development, artificial intelligence, data science, and emerging technologies.",
+    "Portfolio of Walid Hassan Riyad, a Software Engineering student exploring software development, AI, data science, and emerging technologies.",
 
   applicationName: "Walid Hassan Riyad",
 
@@ -56,6 +57,14 @@ export const metadata: Metadata = {
     siteName: "Walid Hassan Riyad",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: socialImageUrl,
+        width: 1200,
+        height: 630,
+        alt: "Walid Hassan Riyad — Software Engineer",
+      },
+    ],
   },
 
   twitter: {
@@ -63,6 +72,7 @@ export const metadata: Metadata = {
     title: "Walid Hassan Riyad — Software Engineer",
     description:
       "Explore the work, projects, technical skills, and interests of Walid Hassan Riyad.",
+    images: [socialImageUrl],
   },
 };
 
