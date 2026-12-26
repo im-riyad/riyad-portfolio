@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 
   applicationName: "Walid Hassan Riyad",
 
-  manifest: "/manifest.webmanifest",
+  manifest: "/riyad-portfolio/manifest.webmanifest",
 
   authors: [
     {
