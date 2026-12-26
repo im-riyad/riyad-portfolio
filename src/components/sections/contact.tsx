@@ -1,7 +1,10 @@
 
+"use client";
+
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
 import Reveal from "@/components/ui/reveal";
+import { trackEvent } from "@/lib/analytics";
 import {
   Mail,
   Users,
@@ -76,6 +79,11 @@ export default function Contact() {
                   <Reveal key={link.label} delay={index * 0.1}>
                     <a
                       href={link.href}
+                      onClick={() =>
+                        trackEvent("contact_link_click", {
+                          link_label: link.label,
+                        })
+                      }
                       target={link.label === "Email" ? undefined : "_blank"}
                       rel={
                         link.label === "Email"

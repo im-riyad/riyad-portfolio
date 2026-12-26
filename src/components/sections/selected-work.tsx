@@ -1,7 +1,10 @@
 
+"use client";
+
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
 import Reveal from "@/components/ui/reveal";
+import { trackEvent } from "@/lib/analytics";
 import { projects } from "@/data/projects";
 
 export default function SelectedWork() {
@@ -67,6 +70,11 @@ export default function SelectedWork() {
 
                     <a
                       href={project.href}
+                      onClick={() =>
+                        trackEvent("project_repository_click", {
+                          project_name: project.title,
+                        })
+                      }
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View ${project.title} on GitHub`}

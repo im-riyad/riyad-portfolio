@@ -1,36 +1,134 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Walid Hassan Riyad — Personal Portfolio
+
+A modern, responsive personal portfolio showcasing my background, technical skills, academic interests, and software development projects.
+
+**Live Website:** https://walidhassanriyad.swe.bd/
+
+## Overview
+
+This portfolio is designed to present my journey as a Software Engineering student and my growing experience in software development.
+
+Built with a modern frontend stack, it focuses on clean design, accessibility, performance, and a smooth browsing experience across devices.
+
+## Features
+
+- Responsive design for desktop, tablet, and mobile.
+- Minimal, modern interface with smooth animations.
+- Sections for introduction, education, interests, technical skills, selected projects, certificates, and contact information.
+- Progressive Web App (PWA) support.
+- Offline access through service worker caching.
+- Search-engine optimization with metadata, sitemap, and robots.txt.
+- Google Analytics 4 integration.
+- Custom analytics events for contact-link and project-repository clicks.
+- Static export and automated GitHub Pages deployment.
+- Custom domain with HTTPS support.
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | React framework |
+| React | User interface |
+| TypeScript | Type-safe development |
+| Tailwind CSS | Styling |
+| Motion | Animations |
+| Lucide React | Icons |
+| Git & GitHub | Version control and hosting |
+| Google Analytics 4 | Website analytics |
+
+## Featured Projects
+
+### 1. AlgoRhythm
+
+A browser-based student study planner for organizing academic tasks, tracking progress, and managing deadlines.
+
+**Technologies:** HTML, CSS, JavaScript, Local Storage
+
+[View Repository](https://github.com/im-riyad/algorhythm)
+
+### 2. QuickBite
+
+A console-based restaurant management application developed in Java, exploring object-oriented programming and fundamental application logic.
+
+**Technologies:** Java, Object-Oriented Programming
+
+[View Repository](https://github.com/im-riyad/QuickBite)
 
 ## Getting Started
 
-First, run the development server:
+To run the project locally:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Prerequisites
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Node.js
+- npm
+- Git
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Installation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Clone the repository:
 
-## Learn More
+   ```bash
+   git clone https://github.com/im-riyad/riyad-portfolio.git
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. Navigate to the project directory:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   cd riyad-portfolio
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Install dependencies:
 
-## Deploy on Vercel
+   ```bash
+   npm install
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. Start the development server:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```bash
+   npm run dev
+   ```
+
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run lint` | Runs ESLint |
+| `npm run build` | Creates the production static export |
+
+## Deployment
+
+The portfolio is hosted on **GitHub Pages** using GitHub Actions.
+
+The deployment workflow automatically builds and publishes the static site when changes are pushed to the `main` branch.
+
+The production website is available at:
+
+**https://walidhassanriyad.swe.bd/**
+
+## Analytics
+
+Google Analytics 4 is integrated to understand website traffic and engagement.
+
+Custom events include:
+
+- `contact_link_click` — tracks clicks on contact links.
+- `project_repository_click` — tracks clicks on project repository links.
+
+## Author
+
+**Walid Hassan Riyad**
+
+Software Engineering Student  
+Interested in Software Development, Artificial Intelligence, Machine Learning, Data Science, and Emerging Technologies.
+
+- **Portfolio:** https://walidhassanriyad.swe.bd/
+- **GitHub:** https://github.com/im-riyad
+
+---
+
+*Designed and developed with a focus on continuous learning and improvement.*
