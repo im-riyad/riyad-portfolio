@@ -15,21 +15,54 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = "https://im-riyad.github.io/riyad-portfolio/";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+
   title: {
     default: "Walid Hassan Riyad — Software Engineer",
     template: "%s — Walid Hassan Riyad",
   },
+
   description:
-    "Personal portfolio of Walid Hassan Riyad, exploring software engineering, technology, and research.",
-  metadataBase: new URL("https://walidhassanriyad.swe.bd"),
+    "Personal portfolio of Walid Hassan Riyad, a Software Engineering student interested in software development, artificial intelligence, data science, and emerging technologies.",
+
+  applicationName: "Walid Hassan Riyad",
+
+  authors: [
+    {
+      name: "Walid Hassan Riyad",
+      url: "https://walidhassanriyad.swe.bd",
+    },
+  ],
+
+  creator: "Walid Hassan Riyad",
+
+  alternates: {
+    canonical: "/",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
+
   openGraph: {
     title: "Walid Hassan Riyad — Software Engineer",
     description:
-      "Explore the work, interests, and projects of Walid Hassan Riyad.",
-    url: "https://walidhassanriyad.swe.bd",
+      "Explore the work, projects, technical skills, and interests of Walid Hassan Riyad.",
+    url: siteUrl,
     siteName: "Walid Hassan Riyad",
+    locale: "en_US",
     type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Walid Hassan Riyad — Software Engineer",
+    description:
+      "Explore the work, projects, technical skills, and interests of Walid Hassan Riyad.",
   },
 };
 
