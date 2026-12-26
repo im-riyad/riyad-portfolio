@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = "https://im-riyad.github.io/riyad-portfolio/";
+const siteUrl = "https://walidhassanriyad.swe.bd/";
 const socialImageUrl = `${siteUrl}og-image.png`;
 
 export const viewport: Viewport = {
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 
   applicationName: "Walid Hassan Riyad",
 
-  manifest: "/riyad-portfolio/manifest.webmanifest",
+  manifest: "/manifest.webmanifest",
 
   authors: [
     {

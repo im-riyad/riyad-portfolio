@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect } from "react";
@@ -9,8 +8,8 @@ export default function ServiceWorkerRegister() {
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker
-        .register("/riyad-portfolio/sw.js", {
-          scope: "/riyad-portfolio/",
+        .register("/sw.js", {
+          scope: "/",
         })
         .catch((error) => {
           console.error("Service worker registration failed:", error);

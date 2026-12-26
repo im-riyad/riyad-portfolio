@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "riyad-portfolio-v2";
+const CACHE_NAME = "riyad-portfolio-v3";
 
 const APP_SCOPE = self.registration.scope;
 

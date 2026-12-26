@@ -1,22 +1,22 @@
 {
-  "id": "/riyad-portfolio/",
+  "id": "/",
   "name": "Walid Hassan Riyad",
-  "short_name": "Riyad",
+  "short_name": "Riyad - Portfolio",
   "description": "The personal portfolio of Walid Hassan Riyad.",
-  "start_url": "/riyad-portfolio/",
-  "scope": "/riyad-portfolio/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#f5f3ee",
   "theme_color": "#f5f3ee",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/riyad-portfolio/icon-192.png",
+      "src": "/icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/riyad-portfolio/icon-512.png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
