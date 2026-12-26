@@ -85,7 +85,7 @@ export default function Navbar() {
             className="group flex items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
           >
             <Image
-              src={`${basePath}/logo.png`}
+              src={`${basePath}/logo.webp`}
               alt="R"
               width={36}
               height={36}

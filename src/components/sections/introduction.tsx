@@ -25,7 +25,7 @@ export default function Introduction() {
             <div className="mt-12 max-w-[280px]">
               <div className="relative aspect-[4/5] overflow-hidden bg-neutral-100">
                 <Image
-                  src={`${basePath}/images/portrait.jpg`}
+                  src={`${basePath}/images/portrait.webp`}
                   alt="Portrait of Walid Hassan Riyad"
                   fill
                   priority
