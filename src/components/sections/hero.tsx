@@ -13,7 +13,9 @@ export default function Hero() {
 
             <h1 className="text-[clamp(3.5rem,9vw,8.5rem)] font-medium leading-[0.9] tracking-[-0.075em] text-neutral-950">
               Walid Hassan
-              <span className="block">Riyad<span className="text-neutral-400">.</span></span>
+              <span className="block">
+                Riyad<span className="text-neutral-400">.</span>
+              </span>
             </h1>
           </div>
 
@@ -28,16 +30,28 @@ export default function Hero() {
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
               <a
                 href="#work"
-                className="border-b border-neutral-950 pb-2 text-sm text-neutral-950 transition-colors hover:border-neutral-400 hover:text-neutral-500"
+                className="group inline-flex items-center gap-2 border-b border-neutral-950 pb-2 text-sm text-neutral-950 transition-colors duration-300 hover:border-neutral-400 hover:text-neutral-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
               >
-                Explore selected work ↗
+                Explore selected work
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-300 group-hover:translate-x-1 group-focus-visible:translate-x-1"
+                >
+                  ↗
+                </span>
               </a>
 
               <a
                 href="#contact"
-                className="text-sm text-neutral-500 transition-colors hover:text-neutral-950"
+                className="group inline-flex items-center gap-2 text-sm text-neutral-500 transition-colors duration-300 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
               >
-                Get in touch ↗
+                Get in touch
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-300 group-hover:translate-x-1 group-focus-visible:translate-x-1"
+                >
+                  ↗
+                </span>
               </a>
             </div>
           </div>

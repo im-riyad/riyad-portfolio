@@ -82,27 +82,32 @@ export default function Contact() {
                           ? undefined
                           : "noopener noreferrer"
                       }
-                      className="group flex items-center justify-between gap-5 border-b border-neutral-200 py-7 transition-colors duration-300 hover:bg-neutral-50"
+                      aria-label={
+                        link.label === "Email"
+                          ? `Send an email to ${link.value}`
+                          : `Visit ${link.label}: ${link.value}`
+                      }
+                      className="group flex items-center justify-between gap-5 border-b border-neutral-200 px-3 py-7 transition-[background-color,border-color] duration-300 hover:border-neutral-300 hover:bg-neutral-50 focus-visible:relative focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-neutral-950 sm:px-4"
                     >
                       <div className="flex min-w-0 items-center gap-5">
-                        <span className="font-mono text-xs text-neutral-400">
+                        <span className="font-mono text-xs text-neutral-400 transition-colors duration-300 group-hover:text-neutral-700">
                           0{index + 1}
                         </span>
 
-                        <div className="flex size-10 shrink-0 items-center justify-center border border-neutral-200 bg-white transition-colors duration-300 group-hover:border-neutral-950">
+                        <div className="flex size-10 shrink-0 items-center justify-center border border-neutral-200 bg-white transition-[border-color,background-color,transform] duration-300 group-hover:scale-105 group-hover:border-neutral-950 group-hover:bg-neutral-950">
                           <Icon
                             size={18}
                             strokeWidth={1.5}
-                            className="text-neutral-500 transition-colors group-hover:text-neutral-950"
+                            className="text-neutral-500 transition-colors duration-300 group-hover:text-white"
                           />
                         </div>
 
                         <div className="min-w-0">
-                          <h3 className="text-sm font-medium text-neutral-950">
+                          <h3 className="text-sm font-medium text-neutral-950 transition-colors duration-300">
                             {link.label}
                           </h3>
 
-                          <p className="mt-1 truncate text-sm text-neutral-500">
+                          <p className="mt-1 truncate text-sm text-neutral-500 transition-colors duration-300 group-hover:text-neutral-700">
                             {link.value}
                           </p>
                         </div>
@@ -111,7 +116,8 @@ export default function Contact() {
                       <ArrowUpRight
                         size={17}
                         strokeWidth={1.5}
-                        className="shrink-0 text-neutral-400 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-neutral-950"
+                        aria-hidden="true"
+                        className="shrink-0 text-neutral-400 transition-[transform,color] duration-300 ease-out group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-neutral-950"
                       />
                     </a>
                   </Reveal>

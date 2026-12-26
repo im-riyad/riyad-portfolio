@@ -1,15 +1,17 @@
+
 @import "tailwindcss";
 
 :root {
   color-scheme: light;
 
   /* Colours */
-  --background: #ffffff;
-  --foreground: #111111;
-  --muted: #737373;
-  --subtle: #a3a3a3;
-  --border: #e5e5e5;
-  --surface: #f7f7f7;
+  --background: #f5f3ee;
+  --foreground: #24231f;
+  --muted: #77736c;
+  --subtle: #a6a096;
+  --border: #dedbd3;
+  --surface: #e9e5dc;
+  --accent: #b5a38a;
 
   /* Layout */
   --page-gutter: 32px;
@@ -56,6 +58,24 @@ a {
 
 button {
   font: inherit;
+}
+
+/* Custom cursor */
+.custom-cursor {
+  display: none;
+  will-change: transform, width, height;
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .custom-cursor {
+    display: block;
+  }
+
+  html,
+  body,
+  body * {
+    cursor: none !important;
+  }
 }
 
 @media (max-width: 640px) {

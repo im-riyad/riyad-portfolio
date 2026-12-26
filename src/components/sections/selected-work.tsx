@@ -1,8 +1,8 @@
 
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
-import { projects } from "@/data/projects";
 import Reveal from "@/components/ui/reveal";
+import { projects } from "@/data/projects";
 
 export default function SelectedWork() {
   return (
@@ -20,22 +20,22 @@ export default function SelectedWork() {
           </span>
         </Reveal>
 
-        <Reveal className="mt-16 grid gap-5 lg:grid-cols-2" delay={0.15}>
+        <div className="mt-16 grid gap-5 lg:grid-cols-2">
           {projects.map((project, index) => (
             <Reveal key={project.number} delay={index * 0.12}>
-              <article className="group flex min-h-[390px] flex-col border border-neutral-200 bg-white p-7 transition-all duration-300 hover:border-neutral-400 hover:bg-neutral-50 sm:p-9">
+              <article className="group flex min-h-[390px] flex-col border border-neutral-200 bg-white p-7 transition-[transform,border-color,background-color,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:border-neutral-400 hover:bg-neutral-50 hover:shadow-[0_18px_45px_rgba(0,0,0,0.045)] sm:p-9">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs text-neutral-400">
                     {project.number} / PROJECT
                   </span>
 
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400 transition-colors duration-300 group-hover:text-neutral-700">
                     {project.category}
                   </span>
                 </div>
 
                 <div className="mt-16">
-                  <h3 className="text-3xl font-medium tracking-[-0.05em] text-neutral-950 transition-transform duration-300 group-hover:translate-x-1 sm:text-4xl">
+                  <h3 className="text-3xl font-medium tracking-[-0.05em] text-neutral-950 transition-transform duration-500 ease-out group-hover:translate-x-1 sm:text-4xl">
                     {project.title}
                     <span className="text-neutral-300">.</span>
                   </h3>
@@ -67,16 +67,22 @@ export default function SelectedWork() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View ${project.title} on GitHub`}
-                      className="inline-flex items-center gap-2 text-sm font-medium text-neutral-950 transition-all duration-300 hover:gap-4"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-neutral-950 transition-all duration-300 hover:gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
                     >
-                      View project <span aria-hidden="true">↗</span>
+                      View project
+                      <span
+                        aria-hidden="true"
+                        className="inline-block transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                      >
+                        ↗
+                      </span>
                     </a>
                   </div>
                 </div>
               </article>
             </Reveal>
           ))}
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

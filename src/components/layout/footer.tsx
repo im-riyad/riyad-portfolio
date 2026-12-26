@@ -14,9 +14,15 @@ export default function Footer() {
 
           <a
             href="mailto:riyad@walidhassanriyad.swe.bd"
-            className="text-sm text-neutral-500 transition-colors hover:text-neutral-950"
+            className="group inline-flex w-fit items-center gap-2 text-sm text-neutral-500 transition-colors duration-300 hover:text-neutral-950 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
           >
-            Get in touch <span aria-hidden="true">↗</span>
+            Get in touch
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"
+            >
+              ↗
+            </span>
           </a>
         </div>
       </Container>

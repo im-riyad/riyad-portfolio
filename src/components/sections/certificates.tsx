@@ -96,9 +96,15 @@ export default function Certificates() {
           <div className="border-t border-neutral-200">
             {certificates.map((certificate, index) => (
               <Reveal key={certificate.number} delay={index * 0.1}>
-                <article className="group border-b border-neutral-200 py-7 transition-colors duration-300 hover:bg-neutral-50 sm:py-8">
-                  <div className="flex items-start gap-5 px-4 sm:px-5">
-                    <span className="pt-1 font-mono text-xs text-neutral-400 transition-colors group-hover:text-neutral-950">
+                <a
+                  href={certificate.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${certificate.title} certificate from ${certificate.issuer} (opens in a new tab)`}
+                  className="group block border-b border-neutral-200 px-4 py-7 transition-colors duration-300 hover:bg-neutral-50 focus-visible:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-neutral-950 sm:px-5 sm:py-8"
+                >
+                  <div className="flex items-start gap-5">
+                    <span className="pt-1 font-mono text-xs text-neutral-400 transition-colors duration-300 group-hover:text-neutral-950">
                       {certificate.number}
                     </span>
 
@@ -113,22 +119,22 @@ export default function Certificates() {
                         </span>
                       </div>
 
-                      <h3 className="mt-3 max-w-lg text-base font-medium leading-7 tracking-tight text-neutral-950 sm:text-lg">
+                      <h3 className="mt-3 max-w-lg text-base font-medium leading-7 tracking-tight text-neutral-950 transition-colors duration-300 group-hover:text-neutral-700 sm:text-lg">
                         {certificate.title}
                       </h3>
 
-                      <a
-                        href={certificate.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-neutral-500 transition-all duration-300 hover:gap-4 hover:text-neutral-950"
-                      >
+                      <span className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-neutral-500 transition-colors duration-300 group-hover:text-neutral-950">
                         View credential
-                        <span aria-hidden="true">↗</span>
-                      </a>
+                        <span
+                          aria-hidden="true"
+                          className="inline-block transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"
+                        >
+                          ↗
+                        </span>
+                      </span>
                     </div>
                   </div>
-                </article>
+                </a>
               </Reveal>
             ))}
           </div>
