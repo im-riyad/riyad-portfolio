@@ -87,18 +87,18 @@ export default function Contact() {
                           ? `Send an email to ${link.value}`
                           : `Visit ${link.label}: ${link.value}`
                       }
-                      className="group flex items-center justify-between gap-5 border-b border-[var(--border)] px-3 py-7 transition-[background-color,border-color] duration-300 hover:border-[#c9c1b4] hover:bg-[var(--surface-raised)] focus-visible:relative focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--foreground)] sm:px-4"
+                      className="group flex items-center justify-between gap-5 border-b border-[var(--border)] px-3 py-7 transition-[background-color,border-color] duration-300 hover:border-[#c9c1b4] hover:bg-[var(--surface-raised)] focus-visible:relative focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--foreground)] [@media(hover:none)]:active:bg-[var(--surface)] sm:px-4"
                     >
                       <div className="flex min-w-0 items-center gap-5">
                         <span className="font-mono text-xs text-[var(--subtle)] transition-colors duration-300 group-hover:text-[var(--foreground)]">
                           0{index + 1}
                         </span>
 
-                        <div className="flex size-10 shrink-0 items-center justify-center border border-[var(--border)] bg-[var(--background)] transition-[border-color,background-color,transform] duration-300 group-hover:scale-105 group-hover:border-[var(--foreground)] group-hover:bg-[var(--foreground)]">
+                        <div className="flex size-10 shrink-0 items-center justify-center border border-[var(--border)] bg-[var(--background)] transition-[border-color,background-color,transform] duration-300 group-hover:scale-105 group-hover:border-[var(--foreground)] group-hover:bg-[var(--foreground)] [@media(hover:none)]:active:scale-105 [@media(hover:none)]:active:border-[var(--foreground)] [@media(hover:none)]:active:bg-[var(--foreground)]">
                           <Icon
                             size={18}
                             strokeWidth={1.5}
-                            className="text-[var(--muted)] transition-colors duration-300 group-hover:text-[var(--background)]"
+                            className="text-[var(--muted)] transition-colors duration-300 group-hover:text-[var(--background)] [@media(hover:none)]:active:text-[var(--background)]"
                           />
                         </div>
 

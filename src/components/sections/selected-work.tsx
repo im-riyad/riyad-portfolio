@@ -26,7 +26,7 @@ export default function SelectedWork() {
         <div className="mt-16 grid gap-5 lg:grid-cols-2">
           {projects.map((project, index) => (
             <Reveal key={project.number} delay={index * 0.12}>
-              <article className="group flex min-h-[390px] flex-col border border-[var(--border)] bg-[var(--surface-raised)] p-7 transition-[transform,border-color,background-color,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:border-[#c9c1b4] hover:bg-white hover:shadow-[0_18px_45px_rgba(36,35,31,0.055)] sm:p-9">
+              <article className="group flex min-h-[390px] flex-col border border-[var(--border)] bg-[var(--surface-raised)] p-7 transition-[transform,border-color,background-color,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:border-[#c9c1b4] hover:bg-white hover:shadow-[0_18px_45px_rgba(36,35,31,0.055)] [@media(hover:none)]:active:scale-[0.99] [@media(hover:none)]:active:border-[#c9c1b4] [@media(hover:none)]:active:bg-white sm:p-9">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs text-[var(--subtle)]">
                     {project.number} / PROJECT
@@ -70,7 +70,7 @@ export default function SelectedWork() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View ${project.title} on GitHub`}
-                      className="inline-flex items-center gap-2 text-sm font-medium text-[var(--foreground)] transition-all duration-300 hover:gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-[var(--foreground)] transition-all duration-300 hover:gap-3 active:gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]"
                     >
                       View project
                       <span

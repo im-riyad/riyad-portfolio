@@ -65,7 +65,7 @@ export default function TechnicalSkills() {
 
             return (
               <Reveal key={group.number} delay={index * 0.12}>
-                <article className="group relative flex h-full flex-col overflow-hidden border border-[var(--border)] bg-[var(--surface-raised)] p-7 transition-[transform,border-color,background-color,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:border-[#c9c1b4] hover:bg-white hover:shadow-[0_18px_45px_rgba(36,35,31,0.045)] sm:p-9">
+                <article className="group relative flex h-full flex-col overflow-hidden border border-[var(--border)] bg-[var(--surface-raised)] p-7 transition-[transform,border-color,background-color,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:border-[#c9c1b4] hover:bg-white hover:shadow-[0_18px_45px_rgba(36,35,31,0.045)] [@media(hover:none)]:active:scale-[0.99] [@media(hover:none)]:active:border-[#c9c1b4] [@media(hover:none)]:active:bg-white sm:p-9">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs text-[var(--subtle)]">
                       {group.number} / 04

@@ -119,7 +119,7 @@ export default function Navbar() {
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
             onClick={() => setIsOpen(!isOpen)}
-            className="flex size-10 items-center justify-center rounded-sm text-neutral-700 transition-colors duration-300 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950 md:hidden"
+            className="flex size-10 items-center justify-center rounded-sm text-neutral-700 transition-all duration-200 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950 active:scale-95 active:bg-[#e9e5dc] md:hidden"
           >
             <motion.span
               animate={{ rotate: isOpen ? 90 : 0 }}
@@ -182,7 +182,7 @@ export default function Navbar() {
                       duration: shouldReduceMotion ? 0 : 0.25,
                       delay: shouldReduceMotion ? 0 : index * 0.035,
                     }}
-                    className="group flex items-center justify-between py-3 text-sm font-medium text-neutral-600 transition-colors duration-300 hover:text-neutral-950 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-neutral-950"
+                    className="group flex items-center justify-between py-3 text-sm font-medium text-neutral-600 transition-all duration-200 hover:text-neutral-950 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-neutral-950 active:translate-x-1 active:text-neutral-950"
                   >
                     {item.label}
                     <span

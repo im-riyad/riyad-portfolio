@@ -103,7 +103,7 @@ export default function Certificates() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`View ${certificate.title} certificate from ${certificate.issuer} (opens in a new tab)`}
-                  className="group block border-b border-[var(--border)] px-4 py-7 transition-colors duration-300 hover:bg-[var(--surface-raised)] focus-visible:bg-[var(--surface-raised)] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[var(--foreground)] sm:px-5 sm:py-8"
+                  className="group block border-b border-[var(--border)] px-4 py-7 transition-colors duration-300 hover:bg-[var(--surface-raised)] focus-visible:bg-[var(--surface-raised)] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[var(--foreground)] [@media(hover:none)]:active:bg-[var(--surface)] sm:px-5 sm:py-8"
                 >
                   <div className="flex items-start gap-5">
                     <span className="pt-1 font-mono text-xs text-[var(--subtle)] transition-colors duration-300 group-hover:text-[var(--foreground)]">
