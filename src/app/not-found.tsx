@@ -1,5 +1,4 @@
 
-import Link from "next/link";
 import Container from "@/components/ui/container";
 
 export default function NotFound() {
@@ -25,8 +24,8 @@ export default function NotFound() {
               have been moved. Let&apos;s get you back on track.
             </p>
 
-            <Link
-              href="/"
+            <a
+              href="/riyad-portfolio/"
               className="group mt-9 inline-flex items-center gap-3 border-b border-[#b59a78] pb-2 text-sm font-medium text-[#242321] transition-colors duration-300 hover:border-[#242321] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
             >
               Back to homepage
@@ -36,7 +35,7 @@ export default function NotFound() {
               >
                 →
               </span>
-            </Link>
+            </a>
           </div>
         </div>
       </Container>
