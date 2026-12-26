@@ -15,9 +15,11 @@ export default function Navbar() {
   const [pendingHref, setPendingHref] = useState<string | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
   const handleLogoClick = () => {
     setIsOpen(false);
-    window.location.assign(process.env.NEXT_PUBLIC_BASE_PATH || "/");
+    window.location.assign(basePath || "/");
   };
 
   const scrollToSection = (href: string) => {
@@ -83,7 +85,7 @@ export default function Navbar() {
             className="group flex items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
           >
             <Image
-              src="/logo.png"
+              src={`${basePath}/logo.png`}
               alt="R"
               width={36}
               height={36}
