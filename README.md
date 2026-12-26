@@ -123,11 +123,12 @@ Custom events include:
 
 **Walid Hassan Riyad**
 
-Software Engineering Student  
+Software Engineering Student
+at Daffodil International University, Bangladesh.  
 Interested in Software Development, Artificial Intelligence, Machine Learning, Data Science, and Emerging Technologies.
 
 - **Portfolio:** https://walidhassanriyad.swe.bd/
-- **GitHub:** https://github.com/im-riyad
+
 
 ---
 
