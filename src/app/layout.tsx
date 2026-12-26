@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Preloader from "@/components/ui/preloader";
 import CustomCursor from "@/components/ui/custom-cursor";
 import ServiceWorkerRegister from "@/components/ui/service-worker-register";
+import BackToTop from "@/components/ui/back-to-top";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -95,6 +96,7 @@ export default function RootLayout({
         <Preloader />
         <CustomCursor />
         {children}
+        <BackToTop />
       </body>
     </html>
   );
