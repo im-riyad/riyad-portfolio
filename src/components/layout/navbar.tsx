@@ -37,7 +37,7 @@ export default function Navbar() {
       const top =
         target.getBoundingClientRect().top +
         window.scrollY -
-        80;
+        24;
 
       window.scrollTo({
         top: Math.max(0, top),
@@ -72,7 +72,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[#dedbd3]/80 bg-[#f5f3ee]/80 backdrop-blur-xl">
       <Container>
         <nav
           aria-label="Main navigation"
@@ -94,7 +94,6 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* Desktop navigation */}
           <div className="hidden items-center gap-8 md:flex">
             {navigation.map((item) => (
               <a
@@ -103,7 +102,7 @@ export default function Navbar() {
                 onClick={(event) =>
                   handleNavigationClick(event, item.href)
                 }
-                className="group relative py-2 text-[13px] text-neutral-500 transition-colors duration-300 hover:text-neutral-950 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
+                className="group relative py-2 text-[13px] font-medium text-neutral-600 transition-colors duration-300 hover:text-neutral-950 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
               >
                 {item.label}
                 <span
@@ -114,7 +113,6 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Mobile menu button */}
           <button
             type="button"
             aria-label={isOpen ? "Close menu" : "Open menu"}
@@ -139,7 +137,6 @@ export default function Navbar() {
           </button>
         </nav>
 
-        {/* Mobile navigation */}
         <AnimatePresence
           initial={false}
           onExitComplete={handleMobileMenuExit}
@@ -185,7 +182,7 @@ export default function Navbar() {
                       duration: shouldReduceMotion ? 0 : 0.25,
                       delay: shouldReduceMotion ? 0 : index * 0.035,
                     }}
-                    className="group flex items-center justify-between py-3 text-sm text-neutral-600 transition-colors duration-300 hover:text-neutral-950 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-neutral-950"
+                    className="group flex items-center justify-between py-3 text-sm font-medium text-neutral-600 transition-colors duration-300 hover:text-neutral-950 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-neutral-950"
                   >
                     {item.label}
                     <span

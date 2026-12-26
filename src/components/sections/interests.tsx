@@ -1,7 +1,10 @@
 
+"use client";
+
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
 import Reveal from "@/components/ui/reveal";
+import { motion, useReducedMotion } from "motion/react";
 import {
   BrainCircuit,
   ChartNoAxesCombined,
@@ -45,6 +48,8 @@ const interests = [
 ];
 
 export default function Interests() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       id="interests"
@@ -88,11 +93,25 @@ export default function Interests() {
                         {interest.number} / 04
                       </span>
 
-                      <Icon
-                        size={24}
-                        strokeWidth={1.4}
-                        className="text-neutral-400 transition-all duration-300 group-hover:scale-110 group-hover:text-neutral-950"
-                      />
+                      <motion.div
+                        animate={
+                          shouldReduceMotion
+                            ? {}
+                            : {
+                                y: [0, -5, 0],
+                                rotate: [0, 3, 0, -3, 0],
+                              }
+                        }
+                        transition={{
+                          duration: 4 + index * 0.6,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                          delay: index * 0.4,
+                        }}
+                        className="text-neutral-400 transition-colors duration-300 group-hover:text-neutral-950"
+                      >
+                        <Icon size={24} strokeWidth={1.4} />
+                      </motion.div>
                     </div>
 
                     <div className="mt-auto pt-12">

@@ -5,25 +5,18 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-neutral-200 bg-white">
+    <footer className="border-t border-[#45423b] bg-[#302e29]">
       <Container>
-        <div className="flex flex-col gap-5 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-neutral-500">
-            © {year} Walid Hassan Riyad. All rights reserved.
-          </p>
+        <div className="flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-medium text-white">
+              © {year} Walid Hassan Riyad.
+            </p>
 
-          <a
-            href="mailto:riyad@walidhassanriyad.swe.bd"
-            className="group inline-flex w-fit items-center gap-2 text-sm text-neutral-500 transition-colors duration-300 hover:text-neutral-950 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
-          >
-            Get in touch
-            <span
-              aria-hidden="true"
-              className="inline-block transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"
-            >
-              ↗
-            </span>
-          </a>
+            <p className="mt-1 text-xs text-[#b5b0a5]">
+              Designed and developed with intention.
+            </p>
+          </div>
         </div>
       </Container>
     </footer>

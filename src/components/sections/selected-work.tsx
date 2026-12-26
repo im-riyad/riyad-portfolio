@@ -6,7 +6,10 @@ import { projects } from "@/data/projects";
 
 export default function SelectedWork() {
   return (
-    <section id="work" className="border-t border-neutral-200 py-28 sm:py-36">
+    <section
+      id="work"
+      className="border-t border-[var(--border)] py-28 sm:py-36"
+    >
       <Container>
         <Reveal className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading
@@ -15,7 +18,7 @@ export default function SelectedWork() {
             description="A selection of projects exploring software development, problem-solving, and practical applications of technology."
           />
 
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--subtle)]">
             {String(projects.length).padStart(2, "0")} Projects
           </span>
         </Reveal>
@@ -23,24 +26,24 @@ export default function SelectedWork() {
         <div className="mt-16 grid gap-5 lg:grid-cols-2">
           {projects.map((project, index) => (
             <Reveal key={project.number} delay={index * 0.12}>
-              <article className="group flex min-h-[390px] flex-col border border-neutral-200 bg-white p-7 transition-[transform,border-color,background-color,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:border-neutral-400 hover:bg-neutral-50 hover:shadow-[0_18px_45px_rgba(0,0,0,0.045)] sm:p-9">
+              <article className="group flex min-h-[390px] flex-col border border-[var(--border)] bg-[var(--surface-raised)] p-7 transition-[transform,border-color,background-color,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:border-[#c9c1b4] hover:bg-white hover:shadow-[0_18px_45px_rgba(36,35,31,0.055)] sm:p-9">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-neutral-400">
+                  <span className="font-mono text-xs text-[var(--subtle)]">
                     {project.number} / PROJECT
                   </span>
 
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400 transition-colors duration-300 group-hover:text-neutral-700">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--subtle)] transition-colors duration-300 group-hover:text-[var(--muted)]">
                     {project.category}
                   </span>
                 </div>
 
                 <div className="mt-16">
-                  <h3 className="text-3xl font-medium tracking-[-0.05em] text-neutral-950 transition-transform duration-500 ease-out group-hover:translate-x-1 sm:text-4xl">
+                  <h3 className="text-3xl font-medium tracking-[-0.05em] text-[var(--foreground)] transition-transform duration-500 ease-out group-hover:translate-x-1 sm:text-4xl">
                     {project.title}
-                    <span className="text-neutral-300">.</span>
+                    <span className="text-[#c9c1b4]">.</span>
                   </h3>
 
-                  <p className="mt-5 max-w-lg text-sm leading-7 text-neutral-500">
+                  <p className="mt-5 max-w-lg text-sm leading-7 text-[var(--muted)]">
                     {project.description}
                   </p>
                 </div>
@@ -50,15 +53,15 @@ export default function SelectedWork() {
                     {project.technologies.map((technology) => (
                       <span
                         key={technology}
-                        className="border border-neutral-200 px-3 py-1.5 font-mono text-[10px] text-neutral-500 transition-colors duration-300 group-hover:border-neutral-300"
+                        className="border border-[var(--border)] px-3 py-1.5 font-mono text-[10px] text-[var(--muted)] transition-colors duration-300 group-hover:border-[#c9c1b4]"
                       >
                         {technology}
                       </span>
                     ))}
                   </div>
 
-                  <div className="mt-8 flex items-center justify-between border-t border-neutral-200 pt-5">
-                    <span className="text-xs text-neutral-400">
+                  <div className="mt-8 flex items-center justify-between border-t border-[var(--border)] pt-5">
+                    <span className="text-xs text-[var(--subtle)]">
                       Explore repository
                     </span>
 
@@ -67,7 +70,7 @@ export default function SelectedWork() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View ${project.title} on GitHub`}
-                      className="inline-flex items-center gap-2 text-sm font-medium text-neutral-950 transition-all duration-300 hover:gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-[var(--foreground)] transition-all duration-300 hover:gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]"
                     >
                       View project
                       <span

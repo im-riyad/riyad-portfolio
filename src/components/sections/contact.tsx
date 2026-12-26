@@ -41,7 +41,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="border-t border-neutral-200 py-28 sm:py-36"
+      className="border-t border-[var(--border)] py-28 sm:py-36"
     >
       <Container>
         <div className="grid gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
@@ -57,12 +57,12 @@ export default function Contact() {
 
           <div>
             <Reveal>
-              <div className="flex items-center justify-between border-b border-neutral-200 pb-5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
+              <div className="flex items-center justify-between border-b border-[var(--border)] pb-5">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--subtle)]">
                   Find me online
                 </p>
 
-                <span className="font-mono text-xs text-neutral-400">
+                <span className="font-mono text-xs text-[var(--subtle)]">
                   04 Platforms
                 </span>
               </div>
@@ -87,27 +87,27 @@ export default function Contact() {
                           ? `Send an email to ${link.value}`
                           : `Visit ${link.label}: ${link.value}`
                       }
-                      className="group flex items-center justify-between gap-5 border-b border-neutral-200 px-3 py-7 transition-[background-color,border-color] duration-300 hover:border-neutral-300 hover:bg-neutral-50 focus-visible:relative focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-neutral-950 sm:px-4"
+                      className="group flex items-center justify-between gap-5 border-b border-[var(--border)] px-3 py-7 transition-[background-color,border-color] duration-300 hover:border-[#c9c1b4] hover:bg-[var(--surface-raised)] focus-visible:relative focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--foreground)] sm:px-4"
                     >
                       <div className="flex min-w-0 items-center gap-5">
-                        <span className="font-mono text-xs text-neutral-400 transition-colors duration-300 group-hover:text-neutral-700">
+                        <span className="font-mono text-xs text-[var(--subtle)] transition-colors duration-300 group-hover:text-[var(--foreground)]">
                           0{index + 1}
                         </span>
 
-                        <div className="flex size-10 shrink-0 items-center justify-center border border-neutral-200 bg-white transition-[border-color,background-color,transform] duration-300 group-hover:scale-105 group-hover:border-neutral-950 group-hover:bg-neutral-950">
+                        <div className="flex size-10 shrink-0 items-center justify-center border border-[var(--border)] bg-[var(--background)] transition-[border-color,background-color,transform] duration-300 group-hover:scale-105 group-hover:border-[var(--foreground)] group-hover:bg-[var(--foreground)]">
                           <Icon
                             size={18}
                             strokeWidth={1.5}
-                            className="text-neutral-500 transition-colors duration-300 group-hover:text-white"
+                            className="text-[var(--muted)] transition-colors duration-300 group-hover:text-[var(--background)]"
                           />
                         </div>
 
                         <div className="min-w-0">
-                          <h3 className="text-sm font-medium text-neutral-950 transition-colors duration-300">
+                          <h3 className="text-sm font-medium text-[var(--foreground)]">
                             {link.label}
                           </h3>
 
-                          <p className="mt-1 truncate text-sm text-neutral-500 transition-colors duration-300 group-hover:text-neutral-700">
+                          <p className="mt-1 truncate text-sm text-[var(--muted)] transition-colors duration-300 group-hover:text-[var(--foreground)]">
                             {link.value}
                           </p>
                         </div>
@@ -117,7 +117,7 @@ export default function Contact() {
                         size={17}
                         strokeWidth={1.5}
                         aria-hidden="true"
-                        className="shrink-0 text-neutral-400 transition-[transform,color] duration-300 ease-out group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-neutral-950"
+                        className="shrink-0 text-[var(--subtle)] transition-[transform,color] duration-300 ease-out group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[var(--foreground)]"
                       />
                     </a>
                   </Reveal>
@@ -128,8 +128,8 @@ export default function Contact() {
         </div>
 
         <Reveal>
-          <div className="mt-24 border-t border-neutral-200 pt-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
+          <div className="mt-24 border-t border-[var(--border)] pt-6">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--subtle)]">
               End of page / Beginning of a conversation
             </p>
           </div>

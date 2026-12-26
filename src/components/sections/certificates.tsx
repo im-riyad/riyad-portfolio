@@ -40,7 +40,7 @@ export default function Certificates() {
   return (
     <section
       id="certificates"
-      className="border-t border-neutral-200 py-28 sm:py-36"
+      className="border-t border-[var(--border)] py-28 sm:py-36"
     >
       <Container>
         <div className="grid gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
@@ -52,24 +52,24 @@ export default function Certificates() {
                 description="A collection of completed courses and credentials reflecting my continued exploration of technology and personal development."
               />
 
-              <div className="mt-14 border-t border-neutral-200 pt-6">
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
+              <div className="mt-14 border-t border-[var(--border)] pt-6">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--subtle)]">
                   Credential overview
                 </p>
 
                 <div className="mt-7 flex items-end gap-3">
-                  <span className="text-6xl font-medium tracking-[-0.07em] text-neutral-950">
+                  <span className="text-6xl font-medium tracking-[-0.07em] text-[var(--foreground)]">
                     {String(certificates.length).padStart(2, "0")}
                   </span>
-                  <span className="pb-2 text-sm text-neutral-500">
+                  <span className="pb-2 text-sm text-[var(--muted)]">
                     Completed credentials
                   </span>
                 </div>
 
                 <div className="mt-8 space-y-4">
-                  <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
-                    <span className="text-sm text-neutral-600">GoEdu</span>
-                    <span className="font-mono text-xs text-neutral-400">
+                  <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
+                    <span className="text-sm text-[var(--muted)]">GoEdu</span>
+                    <span className="font-mono text-xs text-[var(--subtle)]">
                       {String(
                         certificates.filter(
                           (certificate) => certificate.issuer === "GoEdu"
@@ -78,9 +78,11 @@ export default function Certificates() {
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
-                    <span className="text-sm text-neutral-600">Simplilearn</span>
-                    <span className="font-mono text-xs text-neutral-400">
+                  <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
+                    <span className="text-sm text-[var(--muted)]">
+                      Simplilearn
+                    </span>
+                    <span className="font-mono text-xs text-[var(--subtle)]">
                       {String(
                         certificates.filter(
                           (certificate) => certificate.issuer === "Simplilearn"
@@ -93,7 +95,7 @@ export default function Certificates() {
             </div>
           </Reveal>
 
-          <div className="border-t border-neutral-200">
+          <div className="border-t border-[var(--border)]">
             {certificates.map((certificate, index) => (
               <Reveal key={certificate.number} delay={index * 0.1}>
                 <a
@@ -101,29 +103,29 @@ export default function Certificates() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`View ${certificate.title} certificate from ${certificate.issuer} (opens in a new tab)`}
-                  className="group block border-b border-neutral-200 px-4 py-7 transition-colors duration-300 hover:bg-neutral-50 focus-visible:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-neutral-950 sm:px-5 sm:py-8"
+                  className="group block border-b border-[var(--border)] px-4 py-7 transition-colors duration-300 hover:bg-[var(--surface-raised)] focus-visible:bg-[var(--surface-raised)] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[var(--foreground)] sm:px-5 sm:py-8"
                 >
                   <div className="flex items-start gap-5">
-                    <span className="pt-1 font-mono text-xs text-neutral-400 transition-colors duration-300 group-hover:text-neutral-950">
+                    <span className="pt-1 font-mono text-xs text-[var(--subtle)] transition-colors duration-300 group-hover:text-[var(--foreground)]">
                       {certificate.number}
                     </span>
 
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-3">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">
                           {certificate.issuer}
                         </span>
-                        <span className="size-1 rounded-full bg-neutral-300" />
-                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">
+                        <span className="size-1 rounded-full bg-[#b5a38a]" />
+                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--subtle)]">
                           Certificate
                         </span>
                       </div>
 
-                      <h3 className="mt-3 max-w-lg text-base font-medium leading-7 tracking-tight text-neutral-950 transition-colors duration-300 group-hover:text-neutral-700 sm:text-lg">
+                      <h3 className="mt-3 max-w-lg text-base font-medium leading-7 tracking-tight text-[var(--foreground)] transition-colors duration-300 group-hover:text-[var(--muted)] sm:text-lg">
                         {certificate.title}
                       </h3>
 
-                      <span className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-neutral-500 transition-colors duration-300 group-hover:text-neutral-950">
+                      <span className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-[var(--muted)] transition-colors duration-300 group-hover:text-[var(--foreground)]">
                         View credential
                         <span
                           aria-hidden="true"
