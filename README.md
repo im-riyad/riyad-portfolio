@@ -121,7 +121,7 @@ Custom events include:
 
 ## Author
 
-**Walid Hassan Riyad**
+**Md. Walid Hassan Riyad**
 
 Software Engineering Student
 at Daffodil International University, Bangladesh.  
