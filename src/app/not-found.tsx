@@ -3,8 +3,6 @@ import Link from "next/link";
 import Container from "@/components/ui/container";
 
 export default function NotFound() {
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-
   return (
     <main className="flex min-h-[calc(100svh-80px)] items-center py-24 sm:py-32">
       <Container>
@@ -28,7 +26,7 @@ export default function NotFound() {
             </p>
 
             <Link
-              href={basePath || "/"}
+              href="/"
               className="group mt-9 inline-flex items-center gap-3 border-b border-[#b59a78] pb-2 text-sm font-medium text-[#242321] transition-colors duration-300 hover:border-[#242321] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
             >
               Back to homepage
